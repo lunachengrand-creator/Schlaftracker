@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Mein Schlaftracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f8;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        input, button {
+            padding: 10px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        #output {
+            margin-top: 20px;
+            font-size: 18px;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <h1>Mein Schlaftracker</h1>
+    <p>Wie lange hast du heute geschlafen? (in Stunden)</p>
+    <input type="number" id="sleepInput" step="0.1" min="0" placeholder="z.B. 7.5">
+    <button onclick="saveSleep()">Speichern</button>
+
+    <div id="output"></div>
+
+    <script>
+        function saveSleep() {
+            const sleepHours = document.getElementById('sleepInput').value;
+            if (sleepHours && sleepHours > 0) {
+                localStorage.setItem('sleepHours', sleepHours);
+                displaySleep();
+            } else {
+                alert("Bitte gib eine gültige Stundenzahl ein.");
+            }
+        }
+
+        function displaySleep() {
+            const savedHours = localStorage.getItem('sleepHours');
+            const output = document.getElementById('output');
+            if (savedHours) {
+                output.innerText = `Du hast ${savedHours} Stunden geschlafen.`;
+            } else {
+                output.innerText = 'Noch keine Schlafzeit eingetragen.';
+            }
+        }
+
+        // Zeige beim Laden der Seite den aktuellen Stand
+        window.onload = displaySleep;
+    </script>
+</body>
+</html>
